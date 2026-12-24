@@ -216,25 +216,25 @@ jobs:
 
 ### P0（止血与基线对齐）
 
-- [ ] 新增 `shared/tools.json`、`shared/references/{install.md,style.md}`、`shared/assets/mcp.json`。
-- [ ] 更新 `install.md`（修正“五个技能 / 15 个工具”为最新 8 技能 / 17 工具，补充扩展工具升级提示）。
-- [ ] 编写 `scripts/sync_shared.py` 并运行一次，补齐前 4 个技能缺失的公共文件。
-- [ ] 为前 3 个缺失 `assets/demo.json` 的技能补写示例数据（或移除无效 `references/demo.md` 引用）。
-- [ ] 收窄 `pmclite-scheduler/SKILL.md` 触发词，明确移交规则，消除与 7 个专项技能的路由冲突。
-- [ ] 新增根目录 `README.md`（含 8 技能路由矩阵与工具兼容矩阵）。
+- [x] 新增 `shared/tools.json`、`shared/references/{install.md,style.md}`、`shared/assets/mcp.json`。
+- [x] 更新 `install.md`（修正“五个技能 / 15 个工具”为最新 8 技能 / 17 工具，补充扩展工具升级提示）。
+- [x] 编写 `scripts/sync_shared.py` 并运行一次，补齐前 4 个技能缺失的公共文件。
+- [x] 为前 3 个缺失 `assets/demo.json` 的技能补写示例数据（并移除无效 `references/demo.md` 引用）。
+- [x] 收窄 `pmclite-scheduler/SKILL.md` 触发词，明确移交规则，消除与 7 个专项技能的路由冲突。
+- [x] 新增根目录 `README.md`（含 8 技能路由矩阵与工具兼容矩阵）。
 - **验收标准**：`validate_skills.py` 对断链与 frontmatter 零报错。
 
 ### P1（自动化与质量保障）
 
-- [ ] 编写 `scripts/validate_skills.py` 与 `.github/workflows/ci.yml`。
-- [ ] 为前 4 个技能补齐 `tests/cases.json`。
-- [ ] 统一 `pmclite-scheduler` 的 `name` 字段规范。
+- [x] 编写 `scripts/validate_skills.py` 与 `.github/workflows/ci.yml`。
+- [x] 为前 4 个技能补齐 `tests/cases.json`。
+- [x] 规范 `pmclite-scheduler` 的 `name` 字段校验（暂以白名单保留 `pmclite-scheduler@zhengjinfa33` 发布标识，待确认是否移除后缀）。
 - **验收标准**：CI 绿色通过，8 个技能均具备 `tests/cases.json`。
 
 ### P2（体验增效）
 
-- [ ] 在只读技能末尾落地统一的“可执行接力”行格式，并在 `pmclite-scheduler` 中补充承接说明。
-- [ ] 在 `delay-explain`、`purchase-suggest` 中补充“工具不存在 → 提示升级版本”的独立降级分支。
+- [x] 在只读技能末尾落地统一的“可执行接力”行格式，并在 `pmclite-scheduler` 中补充承接说明。
+- [x] 在 `delay-explain`、`purchase-suggest` 中补充“工具不存在 → 提示升级版本”的独立降级分支。
 - **验收标准**：抽样走查“分析→落库”与“旧版软件调新工具”两条链路均无断点。
 
 ---
