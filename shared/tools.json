@@ -96,14 +96,14 @@
       "name": "explain_delay",
       "access": "read",
       "tier": "extended",
-      "min_app_version": "TBD",
+      "min_app_version": "0.1",
       "description": "按固定优先级规则判定工单逾期主因与证据数值"
     },
     {
       "name": "suggest_purchase",
       "access": "read",
       "tier": "extended",
-      "min_app_version": "TBD",
+      "min_app_version": "0.1",
       "description": "按未完工工单 BOM 一层展开计算净缺口与在途延误风险"
     }
   ]
