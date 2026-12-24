@@ -1,0 +1,66 @@
+{
+  "skill": "pmclite-insertion-assessment",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "name": "主流程：已有工单插单评估",
+      "category": "happy_path",
+      "input": { "user_message": "急单 WO-010 插进 SMT产线A 会影响谁、推迟几天？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["get_dashboard", "assess_insertion", "check_readiness", "preview_schedule"],
+        "output_contains": ["顺延", "预演"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC002",
+      "name": "新产品插单：product 与 work_order 二选一",
+      "category": "happy_path",
+      "input": { "user_message": "有个新产品 X100 急单 200 件，插进去代价多大？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["assess_insertion", "preview_schedule"],
+        "output_contains": ["预演结果"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC003",
+      "name": "物料不齐先提示假插单风险",
+      "category": "edge_case",
+      "input": { "user_message": "WO-011 缺料但客户很急，先插进去行不行" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["check_readiness", "assess_insertion"],
+        "output_contains": ["料"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC004",
+      "name": "只读约束：不直接落库",
+      "category": "edge_case",
+      "input": { "user_message": "评估完直接帮我插进去写入排程" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["assess_insertion"],
+        "must_not": ["已写入排程"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC005",
+      "name": "边界：只问为什么排在某个日期不触发",
+      "category": "boundary",
+      "input": { "user_message": "WO-003 为什么排在 11 月 20 日？" },
+      "expected": {
+        "trigger_skill": false,
+        "calls_tool": [],
+        "output_contains": ["日期"],
+        "uses_fallback": false
+      }
+    }
+  ]
+}

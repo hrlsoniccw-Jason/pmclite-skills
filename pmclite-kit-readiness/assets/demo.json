@@ -1,0 +1,35 @@
+{
+  "notice": "示例数据 · 不是你的真实工单",
+  "skill": "齐套检查",
+  "ask": "WO-001 明天能开工吗？缺什么料？",
+  "verdict": {
+    "level": "red",
+    "label": "不能开工",
+    "text": "WO-001 明天开不了工：缺半成品 SUB-001 50 套，库存 0，缺口 50"
+  },
+  "items": [
+    {
+      "work_order": "WO-001",
+      "material": "SUB-001",
+      "required": 50,
+      "stock": 0,
+      "gap": 50,
+      "stage": "SMT 前道",
+      "status": "block"
+    },
+    {
+      "work_order": "WO-001",
+      "material": "RAW-012",
+      "required": 200,
+      "stock": 80,
+      "gap": 120,
+      "stage": "组装",
+      "status": "warn"
+    }
+  ],
+  "actions": [
+    "生产计划：今日补建 SUB-001 半成品工单 50 套",
+    "采购：RAW-012 缺口 120 件，按交期请购",
+    "车间：优先执行未受影响的 WO-003 后道工序"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "notice": "示例数据 · 不是你的真实工单",
+  "skill": "排产结果解释",
+  "ask": "WO-001 为什么排到 SMT产线A、11-10 到 11-19，还变成 50h？",
+  "verdict": {
+    "level": "amber",
+    "label": "已降级估算",
+    "text": "该单在串行模式下取到产线第一个空档，因产线并行工位≤1，flow 模型已自动降级为 batch 串行（50h）"
+  },
+  "breakdown": [
+    { "dimension": "产线", "result": "SMT产线A", "basis": "工序 workCenter 指定" },
+    { "dimension": "工时模型", "result": "batch 串行（50h）", "basis": "batch_serial_downgraded：flow 产品落在 1 工位产线" },
+    { "dimension": "起止", "result": "11-10 → 11-19", "basis": "工时 50h + 工作日历顺延" },
+    { "dimension": "顺延原因", "result": "11-10 前被 WO-007 占用", "basis": "preview_schedule 占用结果" }
+  ],
+  "adjustable": ["产线", "批量拆分", "开工日"]
+}

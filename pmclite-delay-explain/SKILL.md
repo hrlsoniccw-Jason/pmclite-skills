@@ -24,7 +24,7 @@ metadata:
 
 ## 前置
 
-`get_dashboard(scope="today")` 探活；失败按 `references/install.md` 引导。找不到工单号时用 `query_work_orders(status="active", keyword=...)` 缩小范围，让用户确认是哪一张，别用"第一张"顶替。
+`get_dashboard(scope="today")` 探活；失败按 `references/install.md` 引导。若 `get_dashboard` 正常但 `explain_delay` 报工具不存在，说明本机 MRP-PMC 版本过旧，提示前往 https://www.pmclite.com 升级客户端（不要误报“未安装”）。找不到工单号时用 `query_work_orders(status="active", keyword=...)` 缩小范围，让用户确认是哪一张，别用"第一张"顶替。
 
 ## 为什么不能自己猜
 

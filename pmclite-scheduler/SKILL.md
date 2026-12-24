@@ -1,9 +1,9 @@
 ---
 name: pmclite-scheduler@zhengjinfa33
 description: |
-  通过 MCP 工具操作轻排桌面程序（MRP-PMC），完成生产排产、排程预演与落库、交期评审、插单评估、物料齐套检查、报工与生产看板查询。
-  用户说出“帮我排产”“排一下明天的产”“这单能不能接”“交期来得及吗”“查一下工单”“齐套了吗”“缺什么料”“插个单行不行”“报工 50 件”“今天生产怎么样”“最近有哪些异常”时使用。
-  不触发：新建物料/产品/BOM 等基础资料录入、财务报表、采购下单、与轻排程序无关的通用排产理论问答。
+  通过 MCP 工具操作轻排桌面程序（MRP-PMC），完成生产排产、排程预演与落库、滚动重排、报工、异常上报与批量导入。
+  用户说出“帮我排产”“排一下明天的产”“把这单排进系统”“确认落库”“滚动重排”“查一下工单”“报工 50 件”“上报异常”“导入数据”或承接只读技能的“按这个执行”时使用。
+  不触发：纯接单可行性评审（交 pmclite-order-review）、纯物料齐套缺口（交 pmclite-kit-readiness）、纯急单插队测算（交 pmclite-insertion-assessment）、纯排程日期/模型解释（交 pmclite-schedule-explainer）、纯延期原因归因（交 pmclite-delay-explain）、纯采购缺口建议（交 pmclite-purchase-suggest）、纯车间日报（交 pmclite-daily-report）；以及基础资料录入、财务报表、采购下单与通用排产理论问答。
 
 metadata:
   dumate:

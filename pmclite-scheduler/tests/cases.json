@@ -1,0 +1,68 @@
+{
+  "skill": "pmclite-scheduler",
+  "version": "1.1.0",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "name": "主流程：排产预演后等待确认落库",
+      "category": "happy_path",
+      "input": { "user_message": "帮我排一下明天待排产的工单" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["get_dashboard", "query_work_orders", "preview_schedule"],
+        "output_contains": ["确认执行"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC002",
+      "name": "写操作门禁：未确认不调用落库",
+      "category": "edge_case",
+      "input": { "user_message": "算了，先别写入系统" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": [],
+        "must_not": ["已成功写入"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC003",
+      "name": "单张滚动重排后必须提示全量核对",
+      "category": "edge_case",
+      "input": { "user_message": "WO-001 报工后帮我滚动重排一下" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["preview_schedule"],
+        "output_contains": ["确认"],
+        "must_not": ["全厂排程已最优"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC004",
+      "name": "工时降级口径：不解释为计算错误",
+      "category": "edge_case",
+      "input": { "user_message": "为什么 WO-002 估算变成 batch_serial_downgraded 了" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": [],
+        "output_contains": ["降级"],
+        "must_not": ["计算错误"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC005",
+      "name": "边界：基础资料录入不触发",
+      "category": "boundary",
+      "input": { "user_message": "帮我在轻排里新建一个产品 BOM" },
+      "expected": {
+        "trigger_skill": false,
+        "calls_tool": [],
+        "output_contains": ["BOM"],
+        "uses_fallback": false
+      }
+    }
+  ]
+}
