@@ -20,7 +20,7 @@
 2. 命令填第 1 步确认的实际 exe 路径，参数填 `mcp-server`；
 3. 需要时补环境变量 `NO_PROXY=127.0.0.1,localhost`（本机通道不走代理）；
 4. 保存并启用，完成授权/信任；
-5. 验证：`tools/list` 至少应返回 **15 个基线工具**；若需使用「延期原因归因」（`explain_delay`）和「采购缺口与下单建议」（`suggest_purchase`），需包含这 **2 个扩展工具**（共 **17 个工具**）。`get_dashboard` 应返回生产概览。
+5. 验证：`tools/list` 至少应返回 **15 个基线工具**；若需使用「延期原因归因」（`explain_delay`）和「采购缺口与下单建议」（`suggest_purchase`），需 MRP-PMC **0.1 及以上版本**并包含这 **2 个扩展工具**（共 **17 个工具**）。`get_dashboard` 应返回生产概览。
 
 等价配置模板见本技能 `assets/mcp.json`。
 
