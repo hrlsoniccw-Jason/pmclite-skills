@@ -1,0 +1,68 @@
+{
+  "skill": "pmclite-schedule-explainer",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "name": "主流程：解释工单日期与产线来源",
+      "category": "happy_path",
+      "input": { "user_message": "WO-001 为什么排在 11 月 20 日？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["get_dashboard", "estimate_hours", "preview_schedule"],
+        "output_contains": ["产线", "工时模型"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC002",
+      "name": "降级解释：3 天变 106 天不是算错",
+      "category": "edge_case",
+      "input": { "user_message": "这张单工时怎么突然变成 106 天了，是不是算错了？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["estimate_hours"],
+        "output_contains": ["降级"],
+        "must_not": ["系统故障", "算错了"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC003",
+      "name": "串行模式分线解释：正常现象",
+      "category": "edge_case",
+      "input": { "user_message": "为什么两张单没排在同一条产线？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["preview_schedule"],
+        "output_contains": ["串行"],
+        "must_not": ["系统异常"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC004",
+      "name": "flow 模型口径：不直接相加各工序工时",
+      "category": "edge_case",
+      "input": { "user_message": "这个 flow 产品的总工时怎么算出来的？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["estimate_hours"],
+        "output_contains": ["瓶颈"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC005",
+      "name": "边界：要求重排落库时不触发",
+      "category": "boundary",
+      "input": { "user_message": "帮我重新排一遍并写入系统" },
+      "expected": {
+        "trigger_skill": false,
+        "calls_tool": [],
+        "output_contains": ["排产"],
+        "uses_fallback": false
+      }
+    }
+  ]
+}

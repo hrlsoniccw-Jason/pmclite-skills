@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "server_name": "pmclite",
+  "tools": [
+    {
+      "name": "get_dashboard",
+      "access": "read",
+      "tier": "baseline",
+      "description": "获取生产看板概览（scope=today/kpi/labor/all），也是全技能探活入口"
+    },
+    {
+      "name": "query_work_orders",
+      "access": "read",
+      "tier": "baseline",
+      "description": "查询工单列表与状态（include=[\"kit\"] 可附带齐套摘要）"
+    },
+    {
+      "name": "query_master_data",
+      "access": "read",
+      "tier": "baseline",
+      "description": "查询产品、物料、销售订单等主数据（可附带 BOM 与工艺路线）"
+    },
+    {
+      "name": "query_records",
+      "access": "read",
+      "tier": "baseline",
+      "description": "查询报工记录或异常记录（type=report/incident）"
+    },
+    {
+      "name": "estimate_hours",
+      "access": "read",
+      "tier": "baseline",
+      "description": "估算工时，返回 lineSource、hoursModel 等口径字段"
+    },
+    {
+      "name": "preview_schedule",
+      "access": "read",
+      "tier": "baseline",
+      "description": "排程预演（不落库），用于核对产线分配与日历占用"
+    },
+    {
+      "name": "evaluate_order",
+      "access": "read",
+      "tier": "baseline",
+      "description": "已建工单交期评审，返回红/黄/绿档位与 dueSource"
+    },
+    {
+      "name": "assess_insertion",
+      "access": "read",
+      "tier": "baseline",
+      "description": "插单/新询单影响评估（work_order 与 product 二选一）"
+    },
+    {
+      "name": "check_readiness",
+      "access": "read",
+      "tier": "baseline",
+      "description": "物料齐套检查，支持工序级齐套（at_sequence）"
+    },
+    {
+      "name": "get_import_schema",
+      "access": "read",
+      "tier": "baseline",
+      "description": "获取批量导入数据的 JSON schema"
+    },
+    {
+      "name": "apply_schedule",
+      "access": "write",
+      "tier": "baseline",
+      "description": "排程落库（写操作，执行前必须经用户明确确认）"
+    },
+    {
+      "name": "reschedule_from_actuals",
+      "access": "write",
+      "tier": "baseline",
+      "description": "已报工工单单张滚动重排（写操作，执行前必须经用户明确确认）"
+    },
+    {
+      "name": "report_progress",
+      "access": "write",
+      "tier": "baseline",
+      "description": "车间报工（写操作，执行前必须经用户明确确认）"
+    },
+    {
+      "name": "report_incident",
+      "access": "write",
+      "tier": "baseline",
+      "description": "上报异常（缺料/故障/质量，写操作，执行前必须经用户明确确认）"
+    },
+    {
+      "name": "import_data",
+      "access": "write",
+      "tier": "baseline",
+      "description": "批量导入基础数据（写操作，执行前必须经用户明确确认）"
+    },
+    {
+      "name": "explain_delay",
+      "access": "read",
+      "tier": "extended",
+      "min_app_version": "TBD",
+      "description": "按固定优先级规则判定工单逾期主因与证据数值"
+    },
+    {
+      "name": "suggest_purchase",
+      "access": "read",
+      "tier": "extended",
+      "min_app_version": "TBD",
+      "description": "按未完工工单 BOM 一层展开计算净缺口与在途延误风险"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "skill": "pmclite-kit-readiness",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "name": "主流程：检查指定工单明天能否开工",
+      "category": "happy_path",
+      "input": { "user_message": "WO-001 明天能开工吗？缺什么料？" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["get_dashboard", "check_readiness"],
+        "output_contains": ["缺口", "工序"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC002",
+      "name": "降级：check_readiness 异常时改用 include=['kit']",
+      "category": "edge_case",
+      "input": { "user_message": "WO-002 齐套了吗（产线未配置场景）" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["check_readiness", "query_work_orders"],
+        "output_contains": ["来源降级"],
+        "uses_fallback": true
+      }
+    },
+    {
+      "id": "TC003",
+      "name": "工单不存在时不降级",
+      "category": "edge_case",
+      "input": { "user_message": "WO-9999 缺什么料" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["check_readiness"],
+        "output_contains": ["不存在"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC004",
+      "name": "在途未计入口径说明",
+      "category": "edge_case",
+      "input": { "user_message": "库存为 0 但有在途，WO-003 明天能开吗" },
+      "expected": {
+        "trigger_skill": true,
+        "calls_tool": ["check_readiness"],
+        "output_contains": ["在途"],
+        "uses_fallback": false
+      }
+    },
+    {
+      "id": "TC005",
+      "name": "边界：多单采购缺口交 purchase-suggest",
+      "category": "boundary",
+      "input": { "user_message": "未来两周所有工单该采购什么料，给我采购清单" },
+      "expected": {
+        "trigger_skill": false,
+        "calls_tool": [],
+        "output_contains": ["采购"],
+        "uses_fallback": false
+      }
+    }
+  ]
+}

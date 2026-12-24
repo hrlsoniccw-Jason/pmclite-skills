@@ -1,0 +1,28 @@
+{
+  "notice": "示例数据 · 不是你的真实工单",
+  "skill": "插单评估",
+  "ask": "急单 200 件 X100 插进 SMT产线A，会影响谁？",
+  "verdict": {
+    "level": "amber",
+    "label": "可插（需确认）",
+    "text": "急单料已齐，可插；代价是 WO-003 顺延 3 天、WO-005 顺延 1 天"
+  },
+  "impact": [
+    {
+      "work_order": "WO-003",
+      "before": "11-14→11-18",
+      "after": "11-17→11-21",
+      "shift_days": 3,
+      "status": "confirm"
+    },
+    {
+      "work_order": "WO-005",
+      "before": "11-19→11-20",
+      "after": "11-20→11-21",
+      "shift_days": 1,
+      "status": "ok"
+    }
+  ],
+  "alternative": "改排到 SMT产线B 可把 WO-003 的顺延压到 1 天",
+  "note": "以上为预演结果，未写入排程"
+}

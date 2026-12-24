@@ -24,7 +24,7 @@ metadata:
 
 ## 前置
 
-`get_dashboard(scope="today")` 探活，失败按 `references/install.md` 引导。
+`get_dashboard(scope="today")` 探活，失败按 `references/install.md` 引导。若 `get_dashboard` 正常但 `suggest_purchase` 报工具不存在，说明本机 MRP-PMC 版本过旧，提示前往 https://www.pmclite.com 升级客户端（不要误报“未安装”）。
 
 ## 调用
 
